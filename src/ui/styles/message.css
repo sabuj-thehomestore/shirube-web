@@ -1,0 +1,25 @@
+.message {
+  margin-bottom: var(--gutter);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--inner-radius);
+  padding: var(--form-padding);
+  color: var(--white);
+  font-size: 0.85rem;
+
+  &--success {
+    border-color: var(--primary);
+    background: var(--success);
+  }
+
+  &--warning {
+    border-color: rgba(234, 179, 8, 0.45);
+    background: var(--warning);
+  }
+
+  &--error {
+    border-color: var(--destructive);
+    background: var(--error);
+  }
+}

@@ -1,0 +1,54 @@
+.filter {
+  display: flex;
+  align-items: center;
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition:
+      border-color var(--motion-duration-ui) var(--motion-easing-standard),
+      background-color var(--motion-duration-ui) var(--motion-easing-standard),
+      color var(--motion-duration-ui) var(--motion-easing-standard);
+    outline: none;
+    border: 1px solid var(--card-border);
+    border-radius: 9px;
+    background: var(--bg-subtle);
+    padding: 6px 11px;
+    color: var(--white);
+    font-size: 0.82rem;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus,
+    &--active {
+      border-color: var(--primary);
+      background: var(--bg-subtle-hover);
+    }
+  }
+
+  &__prefix {
+    color: var(--light);
+    font-weight: 400;
+  }
+
+  &__value {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  &__arrow {
+    --filter-arrow-size: 10px;
+    fill: var(--light);
+
+    width: var(--filter-arrow-size);
+    height: var(--filter-arrow-size);
+  }
+}

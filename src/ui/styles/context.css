@@ -1,0 +1,110 @@
+.context {
+  --context-starting-y: -4px;
+
+  display: grid;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(var(--x), var(--y));
+  translate: 0 var(--context-starting-y);
+  opacity: 0;
+  z-index: 40;
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  transition:
+    opacity var(--motion-duration-ui) var(--motion-easing-standard),
+    translate var(--motion-duration-ui) var(--motion-easing-standard);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--card-border-hover);
+  border-radius: 14px;
+  background: var(--context);
+  padding: 6px;
+  min-width: 220px;
+  pointer-events: none;
+
+  @media (max-width: 800px) {
+    font-size: 0.9em;
+  }
+
+  &--fixed {
+    position: fixed;
+  }
+
+  &--tooltip {
+    --context-starting-y: 4px;
+
+    max-width: 300px;
+  }
+
+  &--floating {
+    --context-starting-y: 4px;
+
+    border-radius: 14px;
+  }
+
+  &--visible {
+    translate: 0 0;
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  &__content {
+    margin: 0;
+    padding: 6px 12px;
+    color: var(--white);
+    font-size: 0.88rem;
+  }
+
+  &__button {
+    transition:
+      color var(--motion-duration-ui) var(--motion-easing-standard),
+      background var(--motion-duration-ui) var(--motion-easing-standard);
+    outline: none;
+    border-radius: 9px;
+    padding: 8px 10px;
+    color: var(--white);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    text-align: left;
+
+    &.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    &:focus,
+    &:hover {
+      background: var(--bg-subtle-hover);
+    }
+  }
+
+  &__head {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--gutter);
+  }
+
+  &__label {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__description {
+    margin-top: 2px;
+    padding-right: var(--gutter);
+    color: var(--light);
+    font-size: 0.78rem;
+  }
+
+  &__separator {
+    margin: 5px 4px;
+    background: var(--border);
+    height: 1px;
+  }
+}

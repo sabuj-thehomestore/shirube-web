@@ -1,0 +1,88 @@
+@keyframes badge__live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+.badge {
+  --badge-height: 26px;
+  --badge-padding-vertical: 1px;
+
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 5px;
+  transition:
+    background-color var(--motion-duration-ui) var(--motion-easing-standard),
+    color var(--motion-duration-ui) var(--motion-easing-standard);
+  border: 1px solid var(--card-border);
+  border-radius: 100px;
+  padding: 0 10px;
+  height: calc(var(--badge-height) + var(--badge-padding-vertical) * 2);
+  font-weight: 500;
+
+  &--with-icon {
+    padding-left: 4px;
+  }
+
+  &--positive {
+    border-color: rgba(16, 185, 129, 0.28);
+    background-color: var(--positive-background);
+    color: var(--positive);
+  }
+
+  &--negative {
+    border-color: rgba(251, 146, 60, 0.28);
+    background-color: var(--negative-background);
+    color: var(--negative);
+  }
+
+  &--neutral {
+    background-color: var(--light-background);
+    color: var(--light);
+  }
+
+  &--live::before {
+    animation: badge__live-pulse var(--motion-duration-long) var(--motion-easing-emphasized) infinite;
+    background: currentColor;
+    border-radius: 50%;
+    content: '';
+    height: 7px;
+    width: 7px;
+  }
+
+  &__icon {
+    transition: transform var(--motion-duration-ui) var(--motion-easing-standard);
+    fill: currentColor;
+    width: 20px;
+    height: 20px;
+  }
+
+  &--positive &__icon {
+    transform: rotate(-45deg);
+
+    @starting-style {
+      transform: rotate(0deg);
+    }
+  }
+
+  &--negative &__icon {
+    transform: rotate(45deg);
+
+    @starting-style {
+      transform: rotate(0deg);
+    }
+  }
+
+  &__value {
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+  }
+}
