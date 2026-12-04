@@ -60,6 +60,22 @@ const findExistingVisitor = ({ googleClientId, gclid, customGoogleId, fbp, fbc, 
   })
 }
 
+export const findByShirubeId = async (shirubeId) => {
+  const cleaned = typeof shirubeId === 'string' ? shirubeId.trim() : ''
+  if (!cleaned) return null
+
+  const candidates = await Visitor.find({
+    $or: [{ shirubeId: cleaned }, { visitorKey: cleaned }],
+  })
+    .sort({ lastSeen: -1 })
+    .limit(5)
+
+  if (candidates.length === 0) return null
+
+  const best = candidates.find((entry) => entry.fbc || entry.fbclid || entry.fbp) || candidates[0]
+  return response(best)
+}
+
 export const upsertTrack = async (data) => {
   const now = new Date()
   const primaryKey =

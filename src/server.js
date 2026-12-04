@@ -6,11 +6,13 @@ import { readFile } from 'node:fs/promises'
 import http from 'node:http'
 import path from 'node:path'
 
+import * as visitors from './database/visitors.js'
 import config from './utils/config.js'
 import createApolloServer from './utils/create-apollo-server.js'
 import { createExpressContext } from './utils/create-context.js'
 import * as customTracker from './utils/custom-tracker.js'
 import findMatchingOrigin from './utils/find-matching-origin.js'
+import isAuthenticated from './utils/is-authenticated.js'
 import KnownError from './utils/known-error.js'
 import signale from './utils/signale.js'
 
@@ -122,6 +124,59 @@ if (customTracker.exists === true) {
     response.end(await tracker)
   })
 }
+
+const formatAttributionPayload = (visitor) => ({
+  shirubeId: visitor.shirubeId || visitor.visitorKey,
+  fbp: visitor.fbp || null,
+  fbc: visitor.fbc || null,
+  fbclid: visitor.fbclid || null,
+  adId: visitor.adId || null,
+  adsetId: visitor.adsetId || null,
+  lastUrl: visitor.lastUrl || null,
+  lastSeen: visitor.lastSeen || null,
+})
+
+// Authenticated read-only attribution lookup for Meta CAPI enrichment
+app.get('/api/attribution', async (request, response) => {
+  try {
+    const authResult = await isAuthenticated(request.headers.authorization, config.ttl)
+    if (authResult !== true) {
+      return response.status(401).json({
+        success: false,
+        message: authResult?.message || 'Unauthorized',
+      })
+    }
+
+    const shirubeId = String(request.query.shirubeId || request.query.shirube_id || '').trim()
+    if (!shirubeId) {
+      return response.status(400).json({
+        success: false,
+        message: 'shirubeId query parameter is required',
+      })
+    }
+
+    const visitor = await visitors.findByShirubeId(shirubeId)
+    if (visitor == null) {
+      return response.json({
+        success: true,
+        found: false,
+        data: null,
+      })
+    }
+
+    return response.json({
+      success: true,
+      found: true,
+      data: formatAttributionPayload(visitor),
+    })
+  } catch (error) {
+    signale.fatal(error)
+    return response.status(500).json({
+      success: false,
+      message: 'Internal server error',
+    })
+  }
+})
 
 // Start Apollo Server and apply middleware
 await apolloServer.start()

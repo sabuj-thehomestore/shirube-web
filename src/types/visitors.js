@@ -106,6 +106,7 @@ export default gql`
 
   type Query {
     visitors(domain: String, search: String, limit: Int): [Visitor!]!
+    visitorByShirubeId(shirubeId: String!): Visitor
     visitorSummary(domain: String): VisitorSummary!
   }
 

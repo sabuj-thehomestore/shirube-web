@@ -34,6 +34,9 @@ export default {
     visitors: pipe(requireAuth, (parent, { domain, search, limit }) => {
       return visitors.all({ domain, search, limit })
     }),
+    visitorByShirubeId: pipe(requireAuth, (parent, { shirubeId }) => {
+      return visitors.findByShirubeId(shirubeId)
+    }),
     visitorSummary: pipe(requireAuth, (parent, { domain }) => {
       return visitors.summary({ domain })
     }),
